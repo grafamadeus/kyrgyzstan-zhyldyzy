@@ -15,7 +15,7 @@ async function main() {
 
   const app = buildApp();
   await app.listen({ host: config.host, port: config.port });
-  console.log(`echo-vote api on http://${config.host}:${config.port} (${config.env})`);
+  console.log(`zhyldyzy-vote api on http://${config.host}:${config.port} (${config.env})`);
 
   const shutdown = async (sig) => {
     console.log(`\n${sig} — shutting down`);

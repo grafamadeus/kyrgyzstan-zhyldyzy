@@ -2,9 +2,9 @@
 # Run on the VPS as the `deploy` user. Pulls latest, installs, migrates, restarts.
 set -euo pipefail
 
-REPO_DIR=/srv/echo-vote
-BRANCH="${1:-thrd-stage}"
-ENV_FILE=/etc/echo-vote/env
+REPO_DIR=/srv/zhyldyzy-vote
+BRANCH="${1:-main}"
+ENV_FILE=/etc/zhyldyzy-vote/env
 
 cd "$REPO_DIR"
 echo "==> git fetch/reset origin/$BRANCH"
@@ -20,7 +20,7 @@ node --env-file="$ENV_FILE" scripts/migrate.mjs
 node --env-file="$ENV_FILE" scripts/seed.mjs
 
 echo "==> restart service"
-sudo systemctl restart echo-vote
+sudo systemctl restart zhyldyzy-vote
 sleep 1
-systemctl --no-pager --lines=0 status echo-vote
+systemctl --no-pager --lines=0 status zhyldyzy-vote
 curl -fsS http://127.0.0.1:3000/health && echo " OK"

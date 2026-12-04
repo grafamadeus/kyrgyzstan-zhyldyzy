@@ -7,11 +7,11 @@ This replaces the old Firebase auth. It is free, no billing, no quota worth worr
 1. Sign in with the Google account that will *own* this (NOT the blocked
    `national-selection` one — use a fresh/clean account you control).
 2. Top bar → **project selector** → **New Project**.
-   Name: `echo-of-nomads` → **Create**. Select it.
+   Name: `kyrgyzstan-zhyldyzy` → **Create**. Select it.
 3. Left menu → **APIs & Services** → **OAuth consent screen**.
    - User type: **External** → **Create**.
-   - App name: `Echo of Nomads`. User support email: your email.
-   - Authorized domains: add `echoofthenomads.com`.
+   - App name: `Kyrgyzstan Zhyldyzy`. User support email: your email.
+   - Authorized domains: add `CHANGE-ME.kg`.
    - Developer contact email: your email. **Save and continue**.
    - Scopes: skip (default is fine). **Save and continue**.
    - Test users: skip. **Save and continue** → **Back to dashboard**.
@@ -20,10 +20,10 @@ This replaces the old Firebase auth. It is free, no billing, no quota worth worr
 4. **APIs & Services** → **Credentials** → **+ Create credentials** →
    **OAuth client ID**.
    - Application type: **Web application**.
-   - Name: `echo-web`.
+   - Name: `zhyldyzy-web`.
    - **Authorized JavaScript origins** — add ALL of:
-     - `https://echoofthenomads.com`
-     - `https://www.echoofthenomads.com`
+     - `https://CHANGE-ME.kg`
+     - `https://www.CHANGE-ME.kg`
      - `http://localhost:5500`  (or whatever you use for local testing)
    - Authorized redirect URIs: leave empty (we use Google Identity Services,
      not the redirect flow).
@@ -35,7 +35,7 @@ This replaces the old Firebase auth. It is free, no billing, no quota worth worr
 - The **Client ID** string.
 
 That value goes into:
-- `GOOGLE_CLIENT_ID` in `/etc/echo-vote/env` on the VPS (server verifies tokens),
+- `GOOGLE_CLIENT_ID` in `/etc/zhyldyzy-vote/env` on the VPS (server verifies tokens),
 - the `<div id="g_id_onload" data-client_id="...">` in the site's voting markup.
 
 It is not a secret (it ships in the page), but keep the project tidy — don't add

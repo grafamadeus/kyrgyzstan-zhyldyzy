@@ -1,9 +1,6 @@
--- Echo of Nomads voting — initial schema
--- Model: ONE contest, N participants, one public vote per identity.
--- Jury: whitelisted jurors score each participant 1..10; total = sum across jurors.
--- Nominations are intentionally NOT modelled (none exist in the current site).
--- To add them later: create `nomination`, add `nomination_id` to vote/jury_score,
--- and change vote's unique index to (voter_hash, nomination_id).
+-- Кыргызстан жылдызы voting — initial schema
+-- Model: ONE contest, N finalists, one public (audience) vote per Google identity.
+-- No jury. `country` holds the finalist's region (облус), `country_code` is always 'kg'.
 
 BEGIN;
 
@@ -33,22 +30,6 @@ CREATE INDEX vote_by_participant ON vote (participant_id);
 CREATE INDEX vote_by_time ON vote (created_at);
 CREATE INDEX vote_by_ip ON vote (ip_hash);
 
-CREATE TABLE juror (
-  id            smallint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-  email         text UNIQUE NOT NULL,
-  display_name  text NOT NULL,
-  role          text NOT NULL DEFAULT 'member' CHECK (role IN ('chair','member')),
-  active        boolean NOT NULL DEFAULT true
-);
-
-CREATE TABLE jury_score (
-  juror_id       smallint NOT NULL REFERENCES juror(id),
-  participant_id smallint NOT NULL REFERENCES participant(id),
-  score          smallint NOT NULL CHECK (score BETWEEN 1 AND 10),
-  updated_at     timestamptz NOT NULL DEFAULT now(),
-  PRIMARY KEY (juror_id, participant_id)
-);
-
 CREATE TABLE app_setting (
   key        text PRIMARY KEY,
   value      jsonb NOT NULL,
@@ -58,8 +39,8 @@ CREATE TABLE app_setting (
 -- voting window + kill switch; API falls back to env if this row is absent
 INSERT INTO app_setting (key, value) VALUES
   ('voting_window', jsonb_build_object(
-     'opensAt',  '2026-09-02T12:00:00+06:00',
-     'closesAt', '2026-09-04T23:59:00+06:00',
+     'opensAt',  '2026-12-10T12:00:00+06:00',
+     'closesAt', '2026-12-20T23:59:00+06:00',
      'frozen',   false
   ));
 

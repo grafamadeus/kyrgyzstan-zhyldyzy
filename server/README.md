@@ -1,13 +1,13 @@
-# echo-vote-api
+# zhyldyzy-vote-api
 
-Self-hosted voting backend for echoofthenomads.com — replaces the Firebase/Firestore
-setup that caused a runaway-reads incident (clients subscribed to the whole `votes`
-collection → surprise bill → account lock → DB loss).
+Self-hosted backend for the «Кыргызстан жылдызы» audience vote. Forked from the
+Echo of Nomads voting API (`echoofthenomads.com`, branch `thrd-stage`); the jury
+part was removed: this contest is audience-only.
 
 ## Design
 
-- **Model:** one contest, ~20 participants, **one public vote per Google identity**.
-  No nominations. Jury scoring (1–10 per juror) is phase 2.
+- **Model:** one contest, 8 finalists, **one public vote per Google identity**.
+  No nominations, no jury.
 - **Cost safety:** clients **poll** `GET /api/results` every ~4s. That response is a
   process-memory snapshot rebuilt from Redis once per second, and nginx caches it
   for 2s — so a crowd of any size costs ~1 Redis read/sec at the origin. No
@@ -47,10 +47,8 @@ curl -s localhost:3000/api/results | jq
 See `deploy/PROVISION.md` (one-time VPS setup) then `deploy/deploy.sh`.
 `deploy/GOOGLE_OAUTH.md` — how to obtain `GOOGLE_CLIENT_ID`.
 
-## Not done yet
+## Before go-live
 
-- Frontend rewrite: `assets/voting.js` still has the static array + a dead
-  `signInWithGoogle()`. Needs GIS button + `fetch('/api/results')` polling +
-  `POST /api/vote`.
-- Jury endpoints + repointing `jury.html` / `live-*.html` off Firebase.
-- Roster is 20 here; site copy says 21 — confirm.
+- Pick the domain: replace every `CHANGE-ME.kg` (here, `deploy/`, `assets/voting.js`, `live-vote.html`).
+- Create a Google OAuth Web client (`deploy/GOOGLE_OAUTH.md`) and put its id in `.env` and `assets/voting.js`.
+- Set the real voting window: `VOTE_OPENS_AT` / `VOTE_CLOSES_AT` (or `POST /api/admin/window`).

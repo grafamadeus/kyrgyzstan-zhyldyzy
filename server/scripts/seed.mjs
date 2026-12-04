@@ -27,9 +27,6 @@ async function main() {
   }
 
   console.log(`seeded ${participants.length} participants`);
-  console.log('NOTE: site says "21 participants" but the list has ' + participants.length +
-    ' — confirm the roster before go-live.');
-  // Jurors are phase 2 (jury.html). Seed them then, from real whitelisted emails.
 }
 
 main()

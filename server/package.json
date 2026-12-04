@@ -1,9 +1,9 @@
 {
-  "name": "echo-vote-api",
+  "name": "zhyldyzy-vote-api",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Echo of Nomads — self-hosted voting API (replaces Firebase)",
+  "description": "Kyrgyzstan Zhyldyzy — self-hosted voting API (replaces Firebase)",
   "engines": {
     "node": ">=20"
   },

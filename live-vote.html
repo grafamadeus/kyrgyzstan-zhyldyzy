@@ -4,148 +4,118 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
-  <title>Түз эфир — Көрүүчүлөрдүн добушу</title>
+  <title>Түз эфир — Кыргызстан жылдызы</title>
   <link rel="icon" href="./assets/media/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="./assets/styles/style.css?v=1">
   <style>
-    :root{
-      --navy-dark:#0a0f2c; --gold:#f0c040; --gold-soft:rgba(240,192,64,.4);
-      --white:#fff; --muted:#93a0c8;
-    }
-    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    html,body{height:100%;overflow:hidden}
-    body{background:var(--navy-dark);color:var(--white);
-      font-family:'Inter','Segoe UI',system-ui,sans-serif;-webkit-font-smoothing:antialiased;
-      display:flex;flex-direction:column}
-
-    .bg{position:fixed;inset:0;z-index:0;
-      background:url('./assets/media/background-01-01 (1).webp') no-repeat center/cover}
-    .bg::before{content:'';position:absolute;inset:0;background:rgba(10,15,44,.78)}
-
-    .head{flex:0 0 auto;z-index:2;display:flex;align-items:center;justify-content:center;gap:12px;
-      padding:clamp(10px,1.6vh,18px) 24px}
-    .dot{width:10px;height:10px;border-radius:50%;background:#ff4444;animation:pulse 1.2s ease-in-out infinite}
-    @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
-    .head h1{font-size:clamp(13px,1.7vw,19px);font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--gold)}
-
-    .content{flex:1 1 auto;min-height:0;z-index:2;display:grid;
-      grid-template-columns:minmax(240px,1fr) 2.6fr;gap:clamp(14px,2vw,30px);
-      padding:0 clamp(16px,2.5vw,44px) clamp(16px,2.4vh,34px)}
-
-    .featured{align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center;
-      gap:clamp(6px,1.4vh,14px);text-align:center;
-      background:linear-gradient(160deg,rgba(22,33,62,.92),rgba(15,52,96,.92));
-      border:1px solid var(--gold-soft);border-radius:22px;padding:clamp(16px,3vh,34px) 18px;
-      box-shadow:0 0 44px rgba(240,192,64,.16)}
-    .featured .pill{display:inline-block;background:rgba(240,192,64,.15);border:1px solid var(--gold-soft);
-      border-radius:999px;padding:4px 16px;font-size:clamp(9px,.9vw,12px);font-weight:700;
-      letter-spacing:2px;text-transform:uppercase;color:var(--gold)}
-    .featured img.ph{width:clamp(120px,20vh,224px);aspect-ratio:1;border-radius:50%;object-fit:cover;
-      border:3px solid var(--gold);box-shadow:0 0 34px rgba(240,192,64,.4)}
-    .featured .nm{font-size:clamp(15px,1.8vw,25px);font-weight:800;text-transform:uppercase;letter-spacing:.5px;line-height:1.15}
-    .featured .cn{font-size:clamp(11px,1vw,14px);color:var(--muted);display:flex;align-items:center;gap:6px;justify-content:center}
-    .featured .cn img{width:24px;height:16px;border-radius:2px;object-fit:cover}
-    .featured .sc{font-size:clamp(40px,7.5vh,76px);font-weight:900;color:var(--gold);line-height:1;text-shadow:0 0 30px rgba(240,192,64,.5)}
-    .featured .scl{font-size:clamp(9px,.85vw,12px);letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
-    .empty{color:var(--muted);font-size:clamp(12px,1.2vw,16px)}
-
-    .list{min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;
-      gap:clamp(5px,.9vh,11px) clamp(10px,1.5vw,22px)}
-    .row{display:flex;align-items:center;gap:clamp(8px,1vw,14px);min-height:0;
-      background:rgba(255,255,255,.05);border:1px solid rgba(240,192,64,.12);border-radius:12px;
-      padding:0 clamp(10px,1.2vw,16px)}
-    .row.lead{border-color:rgba(240,192,64,.6);background:rgba(240,192,64,.1)}
-    .row .n{font-size:clamp(11px,1vw,15px);font-weight:700;color:#5b6690;width:clamp(16px,1.7vw,26px);text-align:center;flex-shrink:0}
-    .row.lead .n{color:var(--gold)}
-    .row img.ph{width:clamp(30px,4.8vh,54px);aspect-ratio:1;border-radius:50%;object-fit:cover;
-      border:2px solid rgba(240,192,64,.3);flex-shrink:0}
-    .row .nm{flex:1;min-width:0;font-size:clamp(12px,1.4vw,21px);font-weight:600;color:#cdd4ee;
-      white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .row.lead .nm{color:#fff}
-    .row .sc{font-size:clamp(16px,2.1vh,27px);font-weight:900;color:rgba(240,192,64,.5);flex-shrink:0;
-      min-width:clamp(24px,2.6vw,42px);text-align:right}
-    .row.lead .sc{color:var(--gold)}
+    /* Экран для ТВ / LED: 100vh, без скролла. ?demo — случайные цифры без сервера. */
+    html, body { height: 100%; overflow: hidden; }
+    body { display: flex; flex-direction: column; }
+    .tv-head { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 2.4vh 3vw 1vh; }
+    .tv-head .utrk { height: 6vh; width: auto; }
+    .tv-head .logo { height: 10vh; width: auto; filter: drop-shadow(0 6px 24px rgba(242,199,92,.3)); }
+    .tv-head .live { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; font-size: 1.7vh; }
+    .tv-head .live i { width: 1.2vh; height: 1.2vh; border-radius: 50%; background: #ff3b4e; animation: blink 1.2s infinite; }
+    @keyframes blink { 50% { opacity: .3; } }
+    .tv-total { text-align: center; font-size: 2vh; color: var(--muted); font-weight: 600; }
+    .tv-total b { color: #fff; font-size: 2.8vh; }
+    .tv-grid { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: 1fr 1fr; gap: 3vh 2vw; padding: 2.5vh 4vw 4vh; }
+    .tv-card { position: relative; min-height: 0; display: flex; flex-direction: column; }
+    .tv-card .frame { position: relative; flex: 1; min-height: 0; border-radius: 1.8vh; overflow: hidden;
+      background: url('./assets/media/card-bg.webp') center / cover;
+      box-shadow: 0 0 0 .35vh #fff, 0 1.5vh 4vh rgba(0,0,0,.45); }
+    .tv-card.lead .frame { box-shadow: 0 0 0 .45vh var(--gold-2), 0 0 5vh rgba(242,199,92,.5); }
+    .tv-card .frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
+    .tv-card .rank { position: absolute; top: 1.2vh; left: 1.2vh; z-index: 2; width: 4.4vh; height: 4.4vh; border-radius: 50%; display: grid; place-items: center;
+      background: rgba(5,6,58,.7); font-weight: 800; font-size: 2.2vh; }
+    .tv-card.lead .rank { background: linear-gradient(180deg, var(--gold-1), var(--gold-3)); color: #2a1a00; }
+    .tv-card .nm { position: absolute; left: 0; right: 0; bottom: 1.4vh; text-align: center; line-height: 1.1;
+      text-shadow: 0 0 1.4vh rgba(13,139,143,.95), 0 .3vh 2vh rgba(0,40,60,.9); }
+    .tv-card .nm span { display: block; font-weight: 800; font-size: 1.9vh; }
+    .tv-card .nm strong { display: block; font-weight: 800; font-size: 2.5vh; text-transform: uppercase; }
+    .tv-card .votes { margin-top: 1.4vh; display: flex; align-items: baseline; justify-content: center; gap: .8vh; }
+    .tv-card .votes b { font-size: 3.6vh; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .tv-card.lead .votes b { color: var(--gold-2); }
+    .tv-card .votes small { font-size: 1.6vh; color: var(--muted); font-weight: 600; }
+    .tv-card .bar { margin-top: .8vh; height: .7vh; border-radius: 1vh; background: rgba(255,255,255,.12); overflow: hidden; }
+    .tv-card .bar i { display: block; height: 100%; width: var(--pct, 0%); background: linear-gradient(90deg, var(--cyan), var(--magenta)); transition: width .8s; }
+    .tv-card.lead .bar i { background: linear-gradient(90deg, var(--gold-2), var(--gold-1)); }
   </style>
 </head>
 <body>
-  <div class="bg"></div>
-
-  <div class="head">
-    <span class="dot"></span>
-    <h1>Түз эфир — Көрүүчүлөрдүн добушу</h1>
+  <div class="scene" aria-hidden="true">
+    <div class="scene__base"></div><div class="scene__glow"></div><div class="scene__lines"></div><div class="scene__waves"></div><div class="scene__stars"></div>
   </div>
-
-  <div class="content">
-    <div class="featured" id="featured"><div class="empty">Добуш берүүнү күтүүдө…</div></div>
-    <div class="list" id="list"></div>
+  <div class="tv-head">
+    <img class="utrk" src="./assets/media/utrk.webp" alt="УТРК">
+    <img class="logo" src="./assets/media/logo.webp" alt="Кыргызстан жылдызы">
+    <div class="live"><i></i>Түз эфир</div>
   </div>
+  <div class="tv-total">Көрүүчүлөрдүн добушу · жалпы <b id="total">—</b></div>
+  <div class="tv-grid" id="grid"></div>
 
   <script>
-  const API = "https://api.echoofthenomads.com";
-  const PHOTO = {
-    "elif":"./assets/media/members/elif.webp","batista":"./assets/media/members/batista.webp",
-    "villegas":"./assets/media/members/villegas.webp","roger-ricco":"./assets/media/members/Roger Ricco.webp",
-    "angelov-vasil":"./assets/media/members/Angelov Vasil.webp","lva":"./assets/media/members/lva.webp",
-    "vika":"./assets/media/members/vika.webp","hodaya":"./assets/media/members/hodaya.webp",
-    "buga":"./assets/media/members/buga.webp","naumenko":"./assets/media/members/naumenko.webp",
-    "hasanic":"./assets/media/members/hasanic.webp","leal":"./assets/media/members/leal.webp",
-    "thami":"./assets/media/members/thami.webp","odmandakh":"./assets/media/members/odmandakh.jpeg",
-    "ngo-chau":"./assets/media/members/ngo chau.webp","zhasmin":"./assets/media/members/zhasmin.webp",
-    "danial":"./assets/media/members/danial.webp","lee":"./assets/media/members/lee.webp",
-    "derkembaev":"./assets/media/members/derkembaev.webp","starbekov":"./assets/media/members/starbekov.webp"
+  const API = "https://api.CHANGE-ME.kg"; // TODO: тот же адрес, что в assets/voting.js
+  const DEMO = new URLSearchParams(location.search).has('demo');
+  // slug → [фамилия, имя] — в порядке макета; совпадает с server/data/participants.json
+  const P = {
+    bekbol: ["Бакыт уулу","Бекбол"], azamat: ["Абдыкаимов","Азамат"], ilimbek: ["Бакиров","Илимбек"],
+    aizat: ["Кыялбекова","Айзат"], nurmukhammad: ["Мустапаев","Нурмухаммад"], nurdoolot: ["Деркембаев","Нурдөөлөт"],
+    elnur: ["Токтоноев","Элнур"], erzhan: ["Нурбек уулу","Эржан"],
   };
-  const NO_PHOTO = "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 56 56%22%3E%3Crect width=%2256%22 height=%2256%22 fill=%22%231a2540%22/%3E%3Ccircle cx=%2228%22 cy=%2223%22 r=%2210%22 fill=%22%23f0c040%22/%3E%3Cpath d=%22M9 52c1-11 9-17 19-17s18 6 19 17z%22 fill=%22%23f0c040%22/%3E%3C/svg%3E";
-  const img = s => PHOTO[s] || NO_PHOTO;
-  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const fmt = n => Number(n || 0).toLocaleString('ru-RU');
+  const grid = document.getElementById('grid');
 
-  // Финальные зрительские голоса (сервер отключён, цифры зафиксированы).
-  const FINAL = [
-    {slug:'odmandakh',code:'mn',name:'Odmandakh Bayaraa',country:'Монголия',votes:7460},
-    {slug:'elif',code:'tr',name:'Avcı Dişbudak Elif',country:'Турция',votes:6516},
-    {slug:'zhasmin',code:'kz',name:'Tleumbetova Zhasmin',country:'Казахстан',votes:2089},
-    {slug:'villegas',code:'mx',name:'Rodrigo Villegas',country:'Мексика',votes:1053},
-    {slug:'starbekov',code:'kg',name:'Старбеков Рыскелди',country:'Кыргызстан',votes:976},
-    {slug:'vika',code:'am',name:'Vika Adamyan',country:'Армения',votes:721},
-    {slug:'lva',code:'bg',name:'LVA',country:'Болгария',votes:623},
-    {slug:'ngo-chau',code:'vn',name:'Ngo Chau Anh',country:'Вьетнам',votes:591},
-    {slug:'hasanic',code:'ba',name:'Benjamin Hasanić',country:'Босния и Герцеговина',votes:538},
-    {slug:'batista',code:'cu',name:'Annys Batista',country:'Куба',votes:403},
-    {slug:'derkembaev',code:'kg',name:'Деркембаев Нурдөөлөт',country:'Кыргызстан',votes:385},
-    {slug:'leal',code:'es',name:'Dany Leal',country:'Испания',votes:351},
-    {slug:'angelov-vasil',code:'mk',name:'Vasil Angelov',country:'Македония',votes:309},
-    {slug:'lee',code:'kr',name:'Listen',country:'Южная Корея',votes:189},
-    {slug:'buga',code:'md',name:'Elena Buga',country:'Молдова',votes:186},
-    {slug:'naumenko',code:'lv',name:'Tina Notte',country:'Латвия',votes:170},
-    {slug:'roger-ricco',code:'br',name:'Roger Ricco',country:'Бразилия',votes:98},
-    {slug:'thami',code:'za',name:'Thami Mbatha',country:'Южная Африка',votes:86},
-    {slug:'hodaya',code:'us',name:'Hodaya',country:'США',votes:73},
-    {slug:'danial',code:'ru',name:'Zhumakanov Danial',country:'Россия',votes:62},
-  ];
-  function tick(){ render(FINAL.slice()); }
-  function render(rows){
+  // Карточки создаются один раз; при обновлении меняется только порядок (FLIP-анимация) и цифры.
+  const cards = {};
+  Object.keys(P).forEach(slug => {
+    const el = document.createElement('div');
+    el.className = 'tv-card';
+    el.innerHTML = `<div class="frame"><span class="rank"></span><img src="./assets/media/members/${slug}.webp" alt="">
+      <div class="nm"><span>${P[slug][0]}</span><strong>${P[slug][1]}</strong></div></div>
+      <div class="votes"><b>—</b><small>добуш</small></div><div class="bar"><i></i></div>`;
+    grid.appendChild(el);
+    cards[slug] = el;
+  });
+
+  function render(rows) {
+    rows = rows.filter(r => cards[r.slug]).sort((a, b) => (b.votes - a.votes) || (a.id - b.id));
     const any = rows.some(r => r.votes > 0);
-    const top = rows[0];
-    const f = document.getElementById('featured');
-    if (!any || !top){
-      f.innerHTML = '<div class="empty">Добуш берүүнү күтүүдө…</div>';
-    } else {
-      f.innerHTML =
-        '<span class="pill">🏆 Лидер</span>' +
-        '<img class="ph" src="'+img(top.slug)+'" onerror="this.onerror=null;this.src=\''+NO_PHOTO+'\'" alt="">' +
-        '<div class="nm">'+esc(top.name)+'</div>' +
-        '<div class="cn"><img src="./assets/media/flags/'+top.code+'.svg" alt="">'+esc(top.country||'')+'</div>' +
-        '<div class="sc">'+top.votes+'</div><div class="scl">добуш</div>';
-    }
-    const list = document.getElementById('list');
-    list.innerHTML = rows.map((p,i) =>
-      '<div class="row'+(any && i===0 ? ' lead':'')+'">' +
-        '<span class="n">'+(i+1)+'</span>' +
-        '<img class="ph" src="'+img(p.slug)+'" onerror="this.onerror=null;this.src=\''+NO_PHOTO+'\'" alt="">' +
-        '<span class="nm">'+esc(p.name)+'</span>' +
-        '<span class="sc">'+(p.votes || '—')+'</span>' +
-      '</div>'
-    ).join('');
+    const max = Math.max(1, ...rows.map(r => r.votes));
+    const before = {};
+    Object.entries(cards).forEach(([s, el]) => { before[s] = el.getBoundingClientRect(); });
+    rows.forEach((r, i) => {
+      const el = cards[r.slug];
+      el.classList.toggle('lead', any && i === 0);
+      el.querySelector('.rank').textContent = i + 1;
+      el.querySelector('.votes b').textContent = fmt(r.votes);
+      el.querySelector('.bar i').style.setProperty('--pct', (r.votes / max * 100) + '%');
+      grid.appendChild(el);
+    });
+    Object.entries(cards).forEach(([s, el]) => {
+      const a = before[s], b = el.getBoundingClientRect();
+      const dx = a.left - b.left, dy = a.top - b.top;
+      if (dx || dy) el.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: 'none' }], { duration: 700, easing: 'cubic-bezier(.2,.7,.2,1)' });
+    });
+    document.getElementById('total').textContent = fmt(rows.reduce((a, r) => a + r.votes, 0));
   }
-  tick();
+
+  async function tick() {
+    try {
+      const r = await fetch(API + '/api/results', { cache: 'no-store' });
+      const d = await r.json();
+      render(d.participants || []);
+    } catch (e) { /* оставляем последнее состояние */ }
+  }
+
+  if (DEMO) {
+    const rows = Object.keys(P).map((slug, id) => ({ slug, id, votes: 100 + Math.floor(Math.random() * 2000) }));
+    render(rows);
+    setInterval(() => { rows[Math.floor(Math.random() * rows.length)].votes += 40 + Math.floor(Math.random() * 120); render(rows); }, 2500);
+  } else {
+    tick();
+    setInterval(tick, 3000);
+  }
   </script>
 </body>
 </html>

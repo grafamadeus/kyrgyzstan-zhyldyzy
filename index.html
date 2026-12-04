@@ -3,436 +3,158 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Эхо Кочевников — Улуттук тандоо 2026">
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <meta http-equiv="Pragma" content="no-cache">
-  <meta http-equiv="Expires" content="0">
-  <title>Эхо Кочевников</title>
+  <meta name="description" content="Кыргызстан жылдызы — финалисттерге көрүүчүлөрдүн добушу">
+  <meta name="theme-color" content="#05063a">
+  <meta property="og:title" content="Кыргызстан жылдызы — добуш берүү">
+  <meta property="og:description" content="Сүйүктүү финалистиңизге добуш бериңиз">
+  <meta property="og:image" content="./assets/media/poster.webp">
+  <title>Кыргызстан жылдызы — добуш берүү</title>
   <script>document.documentElement.className += ' js';</script>
-  <link
-      rel="icon"
-      href="./assets/media/favicon.ico"
-      type="image/x-icon"
-    />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="./assets/styles/index.css?v=14">
-  <script src="./assets/script.js?v=14" defer></script>
-  <script type="module" src="./assets/voting.js?v=14" defer></script>
+  <link rel="icon" href="./assets/media/favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" href="./assets/media/apple-touch-icon.png">
+  <link rel="preload" href="./assets/fonts/Montserrat-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/Montserrat-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./assets/styles/style.css?v=1">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="./assets/script.js?v=1" defer></script>
+  <script type="module" src="./assets/voting.js?v=1"></script>
 </head>
 <body>
+
+  <!-- Фон: три слоя из макета (основа, волны, линии) -->
+  <div class="scene" aria-hidden="true">
+    <div class="scene__base"></div>
+    <div class="scene__glow"></div>
+    <div class="scene__lines" data-depth="0.08"></div>
+    <div class="scene__waves"></div>
+    <div class="scene__stars"></div>
+  </div>
 
   <!-- HEADER -->
   <header class="header" id="header">
     <div class="container header__container">
-      <img src="./assets/media/nomad-games-svg.svg" alt="logo">
+      <a href="#top" class="header__brand" aria-label="Кыргызстан жылдызы">
+        <img src="./assets/media/logo.webp" alt="Кыргызстан жылдызы" width="150" height="53">
+      </a>
+      <nav class="header__nav">
+        <a href="#finalists" data-i18n="nav_finalists"></a>
+        <a href="#results" data-i18n="nav_results"></a>
+        <a href="#how" data-i18n="nav_how"></a>
+      </nav>
       <div class="header__lang">
-        <button class="header__lang-btn" data-lang="ru" onclick="setLang('ru')">ru</button>
-        <button class="header__lang-btn active" data-lang="ky" onclick="setLang('ky')">ky</button>
-        <button class="header__lang-btn" data-lang="en" onclick="setLang('en')">en</button>
+        <button class="header__lang-btn active" data-lang="ky" onclick="setLang('ky')">кыр</button>
+        <button class="header__lang-btn" data-lang="ru" onclick="setLang('ru')">рус</button>
       </div>
     </div>
   </header>
 
   <!-- HERO -->
-  <section class="hero">
-    <div class="hero__container">
-      <div class="bg__animation">
-        <div id="stars"></div><div id="stars2"></div><div id="stars3"></div><div id="stars4"></div>
-      </div>
-      
-      <div class="container">
-        <img class="hero__logo" id="heroLogo" src="./assets/media/echo-nomad-kg.webp" alt="logo">
-        <div class="hero__subtitle center" data-i18n="subtitle"></div>
-        <div class="divider"></div>
-        <div class="hero__info-row">
-          <div class="hero__info-item">
-            <div class="label" data-i18n="date_label"></div>
-            <div class="value" data-i18n="date_text"></div>
-          </div>
-          <div class="hero__info-item info-item--right">
-            <div class="label" data-i18n="place_label"></div>
-            <div class="value" data-i18n="place_text"></div>
-          </div>
-        </div>
-        <div class="hero__cta-wrap">
-          <a href="#members" class="hero__cta-btn" data-i18n="cta_btn"></a>
-        </div>
-        <div class="hero__countdown">
-          <div class="hero__cd-cell"><div class="num" id="cd-days">00</div><div class="unit" data-i18n="cd_day"></div></div>
-          <div class="hero__cd-cell"><div class="num" id="cd-hours">00</div><div class="unit" data-i18n="cd_hour"></div></div>
-          <div class="hero__cd-cell"><div class="num" id="cd-mins">00</div><div class="unit" data-i18n="cd_min"></div></div>
-          <div class="hero__cd-cell"><div class="num" id="cd-secs">00</div><div class="unit" data-i18n="cd_sec"></div></div>
+  <section class="hero" id="top">
+    <div class="container hero__container">
+      <div class="hero__partners">
+        <img class="hero__utrk" src="./assets/media/utrk.webp" alt="УТРК" width="200" height="74">
+        <div class="hero__ministry">
+          <img src="./assets/media/gerb.webp" alt="" width="84" height="84">
+          <span data-i18n-html="ministry"></span>
         </div>
       </div>
 
-      <div class="ridge" aria-hidden="true">
-        <svg class="ridge__layer ridge__far" viewBox="0 0 1440 300" preserveAspectRatio="none" data-depth="0.5">
-          <path d="M0,300 L0,150 L118,92 L246,150 L372,66 L520,150 L648,58 L812,128 L980,74 L1140,150 L1284,88 L1440,140 L1440,300 Z"/>
-        </svg>
-        <svg class="ridge__layer ridge__mid" viewBox="0 0 1440 300" preserveAspectRatio="none" data-depth="0.32">
-          <path d="M0,300 L0,196 C120,164 224,150 344,178 C472,208 542,150 664,166 C804,184 902,138 1042,150 C1182,162 1286,196 1440,178 L1440,300 Z"/>
-        </svg>
-        <svg class="ridge__layer ridge__near" viewBox="0 0 1440 300" preserveAspectRatio="none" data-depth="0.14">
-          <path d="M0,300 L0,252 C92,252 152,214 252,228 C338,240 380,202 460,186 C540,170 592,246 704,246 C824,246 914,200 1034,210 C1176,222 1244,246 1362,236 C1402,233 1424,256 1440,256 L1440,300 Z"/>
-        </svg>
+      <h1 class="hero__logo">
+        <img src="./assets/media/logo.webp" alt="Кыргызстан жылдызы" width="1200" height="424">
+      </h1>
+      <p class="hero__subtitle" data-i18n="subtitle"></p>
+
+      <div class="hero__status" id="voteStatus">
+        <span class="hero__status-dot"></span>
+        <span id="voteStatusText"></span>
       </div>
+
+      <div class="hero__countdown" id="countdown">
+        <div class="hero__cd-cell"><div class="num" id="cd-days">00</div><div class="unit" data-i18n="cd_day"></div></div>
+        <div class="hero__cd-cell"><div class="num" id="cd-hours">00</div><div class="unit" data-i18n="cd_hour"></div></div>
+        <div class="hero__cd-cell"><div class="num" id="cd-mins">00</div><div class="unit" data-i18n="cd_min"></div></div>
+        <div class="hero__cd-cell"><div class="num" id="cd-secs">00</div><div class="unit" data-i18n="cd_sec"></div></div>
+      </div>
+
+      <a href="#finalists" class="btn btn--gold hero__cta" data-i18n="cta_btn"></a>
     </div>
   </section>
 
-  <!-- ABOUT -->
-  <section class="about section" id="about">
-    <div class="container container--wide about__container">
-      <div class="about__text reveal">
-        <span class="kicker" data-i18n="about_kicker"></span>
-        <h2 class="title title--lg" data-i18n="about_title"></h2>
-        <p data-i18n="about_text"></p>
-      </div>
-      <ul class="stats reveal">
-        <li class="stat"><span class="stat__num">21</span><span class="stat__label" data-i18n="stat_artists"></span></li>
-        <li class="stat"><span class="stat__num">20</span><span class="stat__label" data-i18n="stat_countries"></span></li>
-        <li class="stat"><span class="stat__num">4</span><span class="stat__label" data-i18n="stat_days"></span></li>
-        <li class="stat"><span class="stat__num">2</span><span class="stat__label" data-i18n="stat_categories"></span></li>
-      </ul>
+  <!-- FINALISTS -->
+  <section class="finalists section" id="finalists">
+    <div class="container">
+      <h2 class="title" data-i18n="finalists_title"></h2>
+      <p class="section__sub" data-i18n="finalists_sub"></p>
+      <div class="finalists__grid" id="finalistsGrid"></div>
     </div>
   </section>
 
-  <div class="ornament" aria-hidden="true"><i></i></div>
-
-  <!-- ECHO OF NOMADS WINNERS (international competition) -->
-  <section class="winners" id="echo-winners">
-    <div class="bg__animation">
-      <div id="stars"></div><div id="stars2"></div><div id="stars3"></div><div id="stars4"></div>
-    </div>
-    <div class="container container--wide winners__container">
-      <span class="kicker kicker--center" data-i18n="echo_winners_kicker"></span>
-      <h2 class="title title--lg winners__title" data-i18n="echo_winners_title"></h2>
-      <div class="winners__grid">
-
-        <div class="winner winner--grandprix reveal">
-          <div class="winner__photo-wrap">
-            <span class="winner__halo"></span>
-            <span class="winner__particles"></span>
-            <img class="winner__photo" src="./assets/media/members/derkembaev.webp" alt="Деркембаев Нурдөөлөт"
-                 onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 56 56%22%3E%3Crect width=%2256%22 height=%2256%22 fill=%22%231a2540%22/%3E%3Ccircle cx=%2228%22 cy=%2223%22 r=%2210%22 fill=%22%23f0c040%22/%3E%3Cpath d=%22M9 52c1-11 9-17 19-17s18 6 19 17z%22 fill=%22%23f0c040%22/%3E%3C/svg%3E'">
-          </div>
-          <div class="winner__name">Деркембаев Нурдөөлөт</div>
-          <div class="winner__award" data-i18n="award_grandprix"></div>
-        </div>
-
-        <div class="winner winner--place1 reveal">
-          <div class="winner__photo-wrap">
-            <span class="winner__halo"></span>
-            <span class="winner__particles"></span>
-            <img class="winner__photo" src="./assets/media/members/Angelov Vasil.webp" alt="Vasil Angelov"
-                 onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 56 56%22%3E%3Crect width=%2256%22 height=%2256%22 fill=%22%231a2540%22/%3E%3Ccircle cx=%2228%22 cy=%2223%22 r=%2210%22 fill=%22%23c8d0e0%22/%3E%3Cpath d=%22M9 52c1-11 9-17 19-17s18 6 19 17z%22 fill=%22%23c8d0e0%22/%3E%3C/svg%3E'">
-          </div>
-          <div class="winner__name">Vasil Angelov</div>
-          <div class="winner__award" data-i18n="award_place1"></div>
-        </div>
-
-        <div class="winner winner--place2 reveal">
-          <div class="winner__photo-wrap">
-            <span class="winner__halo"></span>
-            <span class="winner__particles"></span>
-            <img class="winner__photo" src="./assets/media/members/zhasmin.webp" alt="Tleumbetova Zhasmin"
-                 onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 56 56%22%3E%3Crect width=%2256%22 height=%2256%22 fill=%22%231a2540%22/%3E%3Ccircle cx=%2228%22 cy=%2223%22 r=%2210%22 fill=%22%23cd7f32%22/%3E%3Cpath d=%22M9 52c1-11 9-17 19-17s18 6 19 17z%22 fill=%22%23cd7f32%22/%3E%3C/svg%3E'">
-          </div>
-          <div class="winner__name">Tleumbetova Zhasmin</div>
-          <div class="winner__award" data-i18n="award_place2"></div>
-        </div>
-
-        <div class="winner winner--place3a reveal">
-          <div class="winner__photo-wrap">
-            <span class="winner__halo"></span>
-            <span class="winner__particles"></span>
-            <img class="winner__photo" src="./assets/media/members/thami.webp" alt="Thami Mbatha"
-                 onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 56 56%22%3E%3Crect width=%2256%22 height=%2256%22 fill=%22%231a2540%22/%3E%3Ccircle cx=%2228%22 cy=%2223%22 r=%2210%22 fill=%22%234db8ff%22/%3E%3Cpath d=%22M9 52c1-11 9-17 19-17s18 6 19 17z%22 fill=%22%234db8ff%22/%3E%3C/svg%3E'">
-          </div>
-          <div class="winner__name">Thami Mbatha</div>
-          <div class="winner__award" data-i18n="award_place3"></div>
-        </div>
-
-        <div class="winner winner--place3b reveal">
-          <div class="winner__photo-wrap">
-            <span class="winner__halo"></span>
-            <span class="winner__particles"></span>
-            <img class="winner__photo" src="./assets/media/members/ngo chau.webp" alt="Ngo Chau Anh"
-                 onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 56 56%22%3E%3Crect width=%2256%22 height=%2256%22 fill=%22%231a2540%22/%3E%3Ccircle cx=%2228%22 cy=%2223%22 r=%2210%22 fill=%22%233ddc97%22/%3E%3Cpath d=%22M9 52c1-11 9-17 19-17s18 6 19 17z%22 fill=%22%233ddc97%22/%3E%3C/svg%3E'">
-          </div>
-          <div class="winner__name">Ngo Chau Anh</div>
-          <div class="winner__award" data-i18n="award_place3"></div>
-        </div>
-
-        <div class="winner winner--vote reveal">
-          <div class="winner__photo-wrap">
-            <span class="winner__halo"></span>
-            <span class="winner__particles"></span>
-            <img class="winner__photo" id="echoWinnerVotePhoto"
-                 src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 56 56%22%3E%3Crect width=%2256%22 height=%2256%22 fill=%22%231a2540%22/%3E%3Ccircle cx=%2228%22 cy=%2223%22 r=%2210%22 fill=%22%23b28dff%22/%3E%3Cpath d=%22M9 52c1-11 9-17 19-17s18 6 19 17z%22 fill=%22%23b28dff%22/%3E%3C/svg%3E" alt=""
-                 onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 56 56%22%3E%3Crect width=%2256%22 height=%2256%22 fill=%22%231a2540%22/%3E%3Ccircle cx=%2228%22 cy=%2223%22 r=%2210%22 fill=%22%23b28dff%22/%3E%3Cpath d=%22M9 52c1-11 9-17 19-17s18 6 19 17z%22 fill=%22%23b28dff%22/%3E%3C/svg%3E'">
-          </div>
-          <div class="winner__name" id="echoWinnerVoteName">—</div>
-          <div class="winner__award" data-i18n="award_audience"></div>
-        </div>
-
-      </div>
+  <!-- LIVE RESULTS -->
+  <section class="results section" id="results">
+    <div class="container container--narrow">
+      <h2 class="title" data-i18n="results_title"></h2>
+      <p class="section__sub"><span data-i18n="votes_total"></span> <strong id="totalVotes">—</strong></p>
+      <ol class="results__list" id="resultsList"></ol>
     </div>
   </section>
 
-  <div class="ornament" aria-hidden="true"><i></i></div>
-
-  <!-- FESTIVAL PROGRAMME -->
-  <section class="nation section" id="nation">
-    <div class="container container--wide">
-      <span class="kicker kicker--center" data-i18n="sched_kicker"></span>
-      <h2 class="title title--lg" data-i18n="sched_title"></h2>
-      <p class="center" data-i18n="sched_sub"></p>
-      <div class="nation__box nation__box--grid reveal">
-        <div class="nation__box-items">
-          <span class="nation__wm">1</span>
-          <svg width="60" height="60" viewBox="0 0 64 64" fill="none"><path d="M16 6v52" stroke="#f0c040" stroke-width="3" stroke-linecap="round"/><path d="M16 10h32l-8 9 8 9H16z" stroke="#f0c040" stroke-width="3" stroke-linejoin="round"/></svg>
-          <div class="nation__date" data-i18n="day1_date"></div>
-          <h4 data-i18n="day1_title"></h4>
-          <p data-i18n="day1_desc"></p>
-        </div>
-        <div class="nation__box-items">
-          <span class="nation__wm">2</span>
-          <svg width="60" height="60" viewBox="0 0 64 64" fill="none"><path d="M26 46V16l24-6v30" stroke="#f0c040" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="19" cy="46" r="7" stroke="#f0c040" stroke-width="3"/><circle cx="43" cy="40" r="7" stroke="#f0c040" stroke-width="3"/></svg>
-          <div class="nation__date" data-i18n="day2_date"></div>
-          <h4 data-i18n="day2_title"></h4>
-          <p data-i18n="day2_desc"></p>
-        </div>
-        <div class="nation__box-items">
-          <span class="nation__wm">3</span>
-          <svg width="60" height="60" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="23" stroke="#f0c040" stroke-width="3"/><path d="M9 32h46M32 9c8 6 8 40 0 46M32 9c-8 6-8 40 0 46M13 19c11 7 27 7 38 0M13 45c11-7 27-7 38 0" stroke="#f0c040" stroke-width="3" stroke-linecap="round"/></svg>
-          <div class="nation__date" data-i18n="day3_date"></div>
-          <h4 data-i18n="day3_title"></h4>
-          <p data-i18n="day3_desc"></p>
-        </div>
-        <div class="nation__box-items">
-          <span class="nation__wm">4</span>
-          <svg width="60" height="60" viewBox="0 0 64 64" fill="none"><path d="M20 8h24v14a12 12 0 01-24 0V8z" stroke="#f0c040" stroke-width="3" stroke-linejoin="round"/><path d="M20 12h-9a7 7 0 007 9M44 12h9a7 7 0 01-7 9" stroke="#f0c040" stroke-width="3" stroke-linecap="round"/><path d="M32 34v9M23 54h18l-3-9H26l-3 9z" stroke="#f0c040" stroke-width="3" stroke-linejoin="round"/></svg>
-          <div class="nation__date" data-i18n="day4_date"></div>
-          <h4 data-i18n="day4_title"></h4>
-          <p data-i18n="day4_desc"></p>
-        </div>
-      </div>
-      <div class="nation__note reveal">
-        <svg width="44" height="44" viewBox="0 0 64 64" fill="none"><path d="M6 18h11c7 0 11 28 17 28h13M6 46h11c7 0 11-28 17-28h13" stroke="#f0c040" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M46 10l9 8-9 8M46 38l9 8-9 8" stroke="#f0c040" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <p data-i18n="draw_note"></p>
-      </div>
-    </div>
-  </section>
-
-  <div class="ornament" aria-hidden="true"><i></i></div>
-
-  <!-- MEMBERS -->
-  <section class="members section" id="members">
-    <div class="bg__animation">
-      <div id="stars"></div><div id="stars2"></div><div id="stars3"></div><div id="stars4"></div>
-    </div>
-    <div class="container container--wide members__container">
-      <span class="kicker kicker--center" data-i18n="members_kicker"></span>
-      <h2 class="title title--lg members__title" data-i18n="members_title"></h2>
-      <p class="center members__note" data-i18n="vote_time"></p>
-      <div class="members__list" id="membersList">
-        <div class="members__loading">Загрузка...</div>
-      </div>
-    </div>
-  </section>
-  <div class="ornament" aria-hidden="true"><i></i></div>
-
-  <!-- JURY PANEL -->
-  <section class="jurors section" id="jury">
-    <div class="container container--wide">
-      <span class="kicker kicker--center" data-i18n="jurors_kicker"></span>
-      <h2 class="title title--lg" data-i18n="jurors_title"></h2>
-      <div class="jurors__grid">
-
-        <div class="juror juror--chair reveal">
-          <div class="juror__photo-wrap">
-            <img class="juror__photo" src="./assets/media/members/marjan.webp" alt="Marjan Kataroski"
-                 onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 56 56%22%3E%3Crect width=%2256%22 height=%2256%22 fill=%22%231a2540%22/%3E%3Ccircle cx=%2228%22 cy=%2223%22 r=%2210%22 fill=%22%23f0c040%22/%3E%3Cpath d=%22M9 52c1-11 9-17 19-17s18 6 19 17z%22 fill=%22%23f0c040%22/%3E%3C/svg%3E'">
-          </div>
-          <div class="juror__name">Marjan Kataroski</div>
-          <div class="juror__role" data-i18n="juror_chair"></div>
-          <div class="juror__country"><img class="juror__flag" src="./assets/media/flags/mk.svg" alt="" width="22" height="15"><span>Македония</span></div>
-        </div>
-
-        <div class="juror reveal">
-          <div class="juror__photo-wrap">
-            <img class="juror__photo" src="./assets/media/members/revolte.webp" alt="Claude Révolte"
-                 onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 56 56%22%3E%3Crect width=%2256%22 height=%2256%22 fill=%22%231a2540%22/%3E%3Ccircle cx=%2228%22 cy=%2223%22 r=%2210%22 fill=%22%23f0c040%22/%3E%3Cpath d=%22M9 52c1-11 9-17 19-17s18 6 19 17z%22 fill=%22%23f0c040%22/%3E%3C/svg%3E'">
-          </div>
-          <div class="juror__name">Claude Révolte</div>
-          <div class="juror__role" data-i18n="juror_member"></div>
-          <div class="juror__country"><img class="juror__flag" src="./assets/media/flags/fr.svg" alt="" width="22" height="15"><span>Франция</span></div>
-        </div>
-
-        <div class="juror reveal">
-          <div class="juror__photo-wrap">
-            <img class="juror__photo" src="./assets/media/members/dalal.webp" alt="Dalal Midhat Talakić"
-                 onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 56 56%22%3E%3Crect width=%2256%22 height=%2256%22 fill=%22%231a2540%22/%3E%3Ccircle cx=%2228%22 cy=%2223%22 r=%2210%22 fill=%22%23f0c040%22/%3E%3Cpath d=%22M9 52c1-11 9-17 19-17s18 6 19 17z%22 fill=%22%23f0c040%22/%3E%3C/svg%3E'">
-          </div>
-          <div class="juror__name">Dalal Midhat Talakić</div>
-          <div class="juror__role" data-i18n="juror_member"></div>
-          <div class="juror__country"><img class="juror__flag" src="./assets/media/flags/ba.svg" alt="" width="22" height="15"><span>Босния и Герцеговина</span></div>
-        </div>
-
-        <div class="juror reveal">
-          <div class="juror__photo-wrap">
-            <img class="juror__photo" src="./assets/media/members/roza.webp" alt="Roza Zərgərli"
-                 onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 56 56%22%3E%3Crect width=%2256%22 height=%2256%22 fill=%22%231a2540%22/%3E%3Ccircle cx=%2228%22 cy=%2223%22 r=%2210%22 fill=%22%23f0c040%22/%3E%3Cpath d=%22M9 52c1-11 9-17 19-17s18 6 19 17z%22 fill=%22%23f0c040%22/%3E%3C/svg%3E'">
-          </div>
-          <div class="juror__name">Roza Zərgərli</div>
-          <div class="juror__role" data-i18n="juror_member"></div>
-          <div class="juror__country"><img class="juror__flag" src="./assets/media/flags/az.svg" alt="" width="22" height="15"><span>Азербайджан</span></div>
-        </div>
-
-        <div class="juror reveal">
-          <div class="juror__photo-wrap">
-            <img class="juror__photo" src="./assets/media/members/gulnur.webp" alt="Gulnur Satylganova"
-                 onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 56 56%22%3E%3Crect width=%2256%22 height=%2256%22 fill=%22%231a2540%22/%3E%3Ccircle cx=%2228%22 cy=%2223%22 r=%2210%22 fill=%22%23f0c040%22/%3E%3Cpath d=%22M9 52c1-11 9-17 19-17s18 6 19 17z%22 fill=%22%23f0c040%22/%3E%3C/svg%3E'">
-          </div>
-          <div class="juror__name">Gulnur Satylganova</div>
-          <div class="juror__role" data-i18n="juror_member"></div>
-          <div class="juror__country"><img class="juror__flag" src="./assets/media/flags/kg.svg" alt="" width="22" height="15"><span>Кыргызстан</span></div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-  <div class="ornament" aria-hidden="true"><i></i></div>
-
-  <!-- JURY SCORES -->
-  <section class="jury-scores section">
-    <div class="container container--wide members__container">
-      <span class="kicker kicker--center" data-i18n="jury_kicker"></span>
-      <h2 class="title title--lg members__title" data-i18n="jury_title"></h2>
-      <div id="juryScoresList"></div>
-    </div>
-  </section>
-
-  <div class="ornament" aria-hidden="true"><i></i></div>
-
-  <!-- NATIONAL SELECTION WINNERS -->
-  <section class="winners" id="winners">
-    <div class="bg__animation">
-      <div id="stars"></div><div id="stars2"></div><div id="stars3"></div><div id="stars4"></div>
-    </div>
-    <div class="container container--wide winners__container">
-      <span class="kicker kicker--center" data-i18n="winners_kicker"></span>
-      <h2 class="title title--lg winners__title" data-i18n="winners_title"></h2>
-      <div class="winners__grid">
-
-        <div class="winner winner--audience reveal">
-          <div class="winner__photo-wrap">
-            <span class="winner__halo"></span>
-            <span class="winner__particles"></span>
-            <img class="winner__photo" src="./assets/media/members/derkembaev.webp" alt="Деркембаев Нурдөөлөт"
-                 onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 56 56%22%3E%3Crect width=%2256%22 height=%2256%22 fill=%22%231a2540%22/%3E%3Ccircle cx=%2228%22 cy=%2223%22 r=%2210%22 fill=%22%23f0c040%22/%3E%3Cpath d=%22M9 52c1-11 9-17 19-17s18 6 19 17z%22 fill=%22%23f0c040%22/%3E%3C/svg%3E'">
-          </div>
-          <div class="winner__name">Деркембаев Нурдөөлөт</div>
-          <div class="winner__award" data-i18n="winner_audience"></div>
-        </div>
-
-        <div class="winner winner--jury reveal">
-          <div class="winner__photo-wrap">
-            <span class="winner__halo"></span>
-            <span class="winner__particles"></span>
-            <img class="winner__photo" src="./assets/media/members/starbekov.webp" alt="Старбеков Рыскелди"
-                 onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 56 56%22%3E%3Crect width=%2256%22 height=%2256%22 fill=%22%231a2540%22/%3E%3Ccircle cx=%2228%22 cy=%2223%22 r=%2210%22 fill=%22%234db8ff%22/%3E%3Cpath d=%22M9 52c1-11 9-17 19-17s18 6 19 17z%22 fill=%22%234db8ff%22/%3E%3C/svg%3E'">
-          </div>
-          <div class="winner__name">Старбеков Рыскелди</div>
-          <div class="winner__award" data-i18n="winner_jury"></div>
-        </div>
-
-      </div>
+  <!-- HOW TO VOTE -->
+  <section class="how section" id="how">
+    <div class="container">
+      <h2 class="title" data-i18n="how_title"></h2>
+      <ol class="how__steps">
+        <li class="how__step reveal"><span class="how__num">1</span><h3 data-i18n="how1_t"></h3><p data-i18n="how1_d"></p></li>
+        <li class="how__step reveal"><span class="how__num">2</span><h3 data-i18n="how2_t"></h3><p data-i18n="how2_d"></p></li>
+        <li class="how__step reveal"><span class="how__num">3</span><h3 data-i18n="how3_t"></h3><p data-i18n="how3_d"></p></li>
+      </ol>
     </div>
   </section>
 
   <!-- VOTING MODAL -->
   <div id="voteModal" class="modal-overlay" onclick="handleOverlayClick(event)">
-    <div class="modal-box">
-      <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <button class="modal-close" onclick="closeModal()" aria-label="×">✕</button>
 
-      <!-- Шаг 1: Вход -->
       <div id="modal-login" class="modal-step active">
-        <div class="modal-icon">🎵</div>
+        <img class="modal-photo" id="candidatePhoto" src="" alt="">
         <h3 class="modal-title" data-i18n="modal_title"></h3>
         <p class="modal-desc"><span data-i18n="modal_for"></span> <strong id="candidateName"></strong></p>
-        <p class="modal-desc" style="margin-top:6px;" data-i18n="modal_hint"></p>
+        <p class="modal-desc modal-desc--hint" data-i18n-html="modal_hint"></p>
         <div id="gsiButton" class="gsi-button"></div>
         <div class="modal-error" id="loginError"></div>
       </div>
 
-      <!-- Шаг 2: Успех -->
       <div id="modal-success" class="modal-step">
-        <div class="modal-icon">🎉</div>
-        <h3 class="modal-title" style="color:#51cf66;" data-i18n="success_title"></h3>
+        <div class="modal-icon">★</div>
+        <h3 class="modal-title modal-title--ok" data-i18n="success_title"></h3>
         <p class="modal-desc" data-i18n="success_for"></p>
         <div class="success-name" id="successName"></div>
-        <p class="modal-desc" style="color:#666;font-size:12px;margin-top:12px;" data-i18n="success_note"></p>
-        <button class="modal-btn" onclick="closeModal()" data-i18n="close_btn"></button>
+        <p class="modal-desc modal-desc--note" data-i18n="success_note"></p>
+        <button class="btn btn--gold modal-btn" onclick="closeModal()" data-i18n="close_btn"></button>
       </div>
 
-      <!-- Шаг 3: Уже голосовал -->
       <div id="modal-already" class="modal-step">
-        <div class="modal-icon">✅</div>
-        <h3 class="modal-title" style="color:#f0c040;" data-i18n="already_title"></h3>
+        <div class="modal-icon">✓</div>
+        <h3 class="modal-title" data-i18n="already_title"></h3>
         <p class="modal-desc" data-i18n="already_for"></p>
         <div class="success-name" id="alreadyName"></div>
-        <p class="modal-desc" style="color:#666;font-size:12px;margin-top:12px;" data-i18n="already_note"></p>
-        <button class="modal-btn" onclick="closeModal()" data-i18n="close_btn"></button>
+        <p class="modal-desc modal-desc--note" data-i18n="already_note"></p>
+        <button class="btn btn--gold modal-btn" onclick="closeModal()" data-i18n="close_btn"></button>
       </div>
-
     </div>
   </div>
+
+  <footer class="footer">
+    <div class="container footer__container">
+      <div class="footer__logos">
+        <img src="./assets/media/utrk.webp" alt="УТРК" height="40">
+        <img src="./assets/media/logo.webp" alt="Кыргызстан жылдызы" height="48">
+        <img src="./assets/media/gerb.webp" alt="" height="48">
+      </div>
+      <p class="footer__ministry" data-i18n-html="ministry"></p>
+      <a href="./privacy.html" class="footer__link" data-i18n="privacy"></a>
+    </div>
+  </footer>
 
 </body>
-<footer class="footer" id="footer">
-  <div class="container footer__container">
-    <div class="footer__socials">
-      <!-- YouTube -->
-      <a href="https://youtube.com/@nomadsechowng?si=tyG4FKdWan1Ds9F0" target="_blank" class="footer__icon">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 00.5 6.2 31 31 0 000 12a31 31 0 00.5 5.8 3 3 0 002.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 002.1-2.1A31 31 0 0024 12a31 31 0 00-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>
-      </a>
-      <!-- Snapchat -->
-      <a href="https://snapchat.com/t/yQOn1dfI" target="_blank" class="footer__icon">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.5 2 6 4.5 6 8v.5c-.5.1-1.5.4-2 1-.3.4-.2.9.1 1.2.6.5 1.4.6 2 .5-.3.7-.8 1.4-1.5 1.8-.4.2-.5.7-.2 1 .6.7 2 1 3.1 1.1.3.5.9 1.4 2.5 1.4s2.2-.9 2.5-1.4c1.1-.1 2.5-.4 3.1-1.1.3-.3.2-.8-.2-1-.7-.4-1.2-1.1-1.5-1.8.6.1 1.4 0 2-.5.3-.3.4-.8.1-1.2-.5-.6-1.5-.9-2-1V8c0-3.5-2.5-6-6-6z"/></svg>
-      </a>
-      <!-- Facebook -->
-      <a href="https://www.facebook.com/share/1B8FPNadMb/?mibextid=wwXIfr" target="_blank" class="footer__icon">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.95.93-1.95 1.87v2.28h3.32l-.53 3.5h-2.79V24C19.61 23.1 24 18.1 24 12.07z"/></svg>
-      </a>
-      <!-- X (Twitter) -->
-      <a href="https://x.com/echo_of_nomand?s=21" target="_blank" class="footer__icon">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.24 2h3.42l-7.48 8.55L23 22h-6.89l-5.4-7.06L4.84 22H1.4l8.01-9.16L1 2h7.07l4.88 6.46L18.24 2zm-1.2 18h1.9L7.08 3.9H5.04L17.04 20z"/></svg>
-      </a>
-      <!-- Telegram -->
-      <a href="https://t.me/nomadechowng2026" target="_blank" class="footer__icon">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0zm5.94 8.19l-2.02 9.53c-.15.67-.54.84-1.09.52l-3-2.21-1.45 1.4c-.16.16-.3.3-.61.3l.22-3.07 5.6-5.06c.24-.22-.05-.34-.38-.12L6.4 14.37l-2.96-.92c-.64-.2-.65-.64.14-.95l11.56-4.46c.53-.19 1 .13.8.15z"/></svg>
-      </a>
-      <!-- TikTok -->
-      <a href="https://www.tiktok.com/@echo_of_nomads?_r=1&_t=ZG-96jd3aFGQEa" target="_blank" class="footer__icon">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V9.05a8.16 8.16 0 004.77 1.52V7.12a4.85 4.85 0 01-1-.43z"/></svg>
-      </a>
-      <!-- Instagram -->
-      <a href="https://www.instagram.com/echo.of.nomads?igsh=MWFhcTZpenh1cnRtZA%3D%3D&utm_source=qr" target="_blank" class="footer__icon">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85 0 3.2-.01 3.58-.07 4.85-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07-3.2 0-3.58-.01-4.85-.07-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12c0-3.2.01-3.58.07-4.85C2.38 3.86 3.9 2.31 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.7.07 7.05.01 8.33 0 8.74 0 12c0 3.26.01 3.67.07 4.95.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24c3.26 0 3.67-.01 4.95-.07 4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95 0-3.26-.01-3.67-.07-4.95C23.73 2.71 21.31.27 16.95.07 15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 100 12.32A6.16 6.16 0 0012 5.84zM12 16a4 4 0 110-8 4 4 0 010 8zm6.4-11.85a1.44 1.44 0 100 2.88 1.44 1.44 0 000-2.88z"/></svg>
-      </a>
-    </div>
-    <a href="https://worldnomadgames.org" class="footer__site" target="_blank">
-      worldnomadgames.org
-    </a>
-    <a href="/privacy.html" class="footer__site" style="font-weight:400;text-transform:none;">
-      Политика конфиденциальности
-    </a>
-    <!-- <p class="center" style="color: red">жюриникин жасаш керек</p>
-    <p class="center" style="color: red">супер хиро</p>
-    <p class="center" style="color: red">адаптация</p> -->
-  </div>
-</footer>
 </html>

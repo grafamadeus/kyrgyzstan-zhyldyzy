@@ -4,7 +4,6 @@ import rateLimit from '@fastify/rate-limit';
 import { config } from './config.js';
 import { redis } from './redis.js';
 import publicRoutes from './routes/public.js';
-import juryRoutes from './routes/jury.js';
 import adminRoutes from './routes/admin.js';
 
 export function buildApp() {
@@ -18,7 +17,7 @@ export function buildApp() {
 
   app.register(cors, {
     origin: config.allowedOrigins.length ? config.allowedOrigins : false,
-    methods: ['GET', 'POST', 'PUT', 'OPTIONS'],
+    methods: ['GET', 'POST', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization'],
     maxAge: 86400,
   });
@@ -35,7 +34,6 @@ export function buildApp() {
   app.get('/health', async () => ({ ok: true, ts: Date.now() }));
 
   app.register(publicRoutes);
-  app.register(juryRoutes);
   app.register(adminRoutes);
 
   return app;
