@@ -4,8 +4,7 @@ This replaces the old Firebase auth. It is free, no billing, no quota worth worr
 
 ## Steps (console.cloud.google.com)
 
-1. Sign in with the Google account that will *own* this (NOT the blocked
-   `national-selection` one — use a fresh/clean account you control).
+1. Sign in with the Google account that will *own* this.
 2. Top bar → **project selector** → **New Project**.
    Name: `kyrgyzstan-zhyldyzy` → **Create**. Select it.
 3. Left menu → **APIs & Services** → **OAuth consent screen**.
@@ -36,7 +35,9 @@ This replaces the old Firebase auth. It is free, no billing, no quota worth worr
 
 That value goes into:
 - `GOOGLE_CLIENT_ID` in `/etc/zhyldyzy-vote/env` on the VPS (server verifies tokens),
-- the `<div id="g_id_onload" data-client_id="...">` in the site's voting markup.
+- `GOOGLE_CLIENT_ID` at the top of `assets/voting.js`.
+
+Origins can be added later (Clients → your client → Authorized JavaScript origins); the Client ID does not change.
 
 It is not a secret (it ships in the page), but keep the project tidy — don't add
 extra origins you don't need.
