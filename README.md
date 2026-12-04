@@ -35,7 +35,6 @@
 
 - `assets/voting.js` — `API_BASE`, `GOOGLE_CLIENT_ID`, запасные даты `VOTE_OPEN` / `VOTE_CLOSE`;
 - `live-vote.html` — `API`;
-- `privacy.html` — контактная почта;
 - `server/.env` — см. `server/.env.example`.
 
 Список финалистов живёт в двух местах, `slug` должен совпадать:
