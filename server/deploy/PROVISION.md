@@ -1,5 +1,16 @@
 # Provisioning the VPS (YOUR_SERVER_IP)
 
+**Quick way:** on a fresh Ubuntu 24.04 VPS run, as root:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/grafamadeus/kyrgyzstan-zhyldyzy/main/server/deploy/setup.sh | bash
+```
+
+It does everything below automatically (free hostname `api.<ip-with-dashes>.sslip.io`, random
+secrets, HTTPS, backups) and installs the `zhyldyzy` admin command
+(`zhyldyzy status | stop | start | number <id> <n> | export | deploy`).
+The manual steps below are kept for reference.
+
 One-time setup. Run as `deploy` (sudo where noted). Ubuntu 24.04.
 
 ## 1. System packages
