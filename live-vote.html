@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex">
   <title>Түз эфир — Кыргызстан жылдызы</title>
   <link rel="icon" href="./assets/media/favicon.ico" type="image/x-icon">
-  <link rel="stylesheet" href="./assets/styles/style.css?v=1">
+  <link rel="stylesheet" href="./assets/styles/style.css?v=3">
   <style>
     /* Экран для ТВ / LED: 100vh, без скролла. ?demo — случайные цифры без сервера. */
     html, body { height: 100%; overflow: hidden; }
@@ -26,7 +26,7 @@
       box-shadow: 0 0 0 .35vh #fff, 0 1.5vh 4vh rgba(0,0,0,.45); }
     .tv-card.lead .frame { box-shadow: 0 0 0 .45vh var(--gold-2), 0 0 5vh rgba(242,199,92,.5); }
     .tv-card .frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
-    .tv-card .rank { position: absolute; top: 1.2vh; left: 1.2vh; z-index: 2; width: 4.4vh; height: 4.4vh; border-radius: 50%; display: grid; place-items: center;
+    .tv-card .rank { position: absolute; top: 1.2vh; left: 1.2vh; z-index: 2; min-width: 4.4vh; height: 4.4vh; padding: 0 1.1vh; border-radius: 2.2vh; display: grid; place-items: center;
       background: rgba(5,6,58,.7); font-weight: 800; font-size: 2.2vh; }
     .tv-card.lead .rank { background: linear-gradient(180deg, var(--gold-1), var(--gold-3)); color: #2a1a00; }
     .tv-card .nm { position: absolute; left: 0; right: 0; bottom: 1.4vh; text-align: center; line-height: 1.1;
@@ -87,7 +87,7 @@
     rows.forEach((r, i) => {
       const el = cards[r.slug];
       el.classList.toggle('lead', any && i === 0);
-      el.querySelector('.rank').textContent = i + 1;
+      el.querySelector('.rank').textContent = '№' + (r.number ?? (Object.keys(P).indexOf(r.slug) + 1));  // номер выступления, не место
       el.querySelector('.votes b').textContent = fmt(r.votes);
       el.querySelector('.bar i').style.setProperty('--pct', (r.votes / max * 100) + '%');
       grid.appendChild(el);
@@ -109,7 +109,7 @@
   }
 
   if (DEMO) {
-    const rows = Object.keys(P).map((slug, id) => ({ slug, id, votes: 100 + Math.floor(Math.random() * 2000) }));
+    const rows = Object.keys(P).map((slug, id) => ({ slug, id, number: id + 1, votes: 100 + Math.floor(Math.random() * 2000) }));
     render(rows);
     setInterval(() => { rows[Math.floor(Math.random() * rows.length)].votes += 40 + Math.floor(Math.random() * 120); render(rows); }, 2500);
   } else {

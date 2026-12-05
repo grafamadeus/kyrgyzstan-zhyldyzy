@@ -9,9 +9,12 @@ const GOOGLE_CLIENT_ID = "700285529551-246s21rd8n1oodgovfq8ijdqe3fmpm62.apps.goo
 const POLL_MS          = 4000;
 
 // Запасное окно голосования — используется, только пока API не ответил.
-// Настоящее окно приходит с сервера (/api/results → opensAt / closesAt).
-const VOTE_OPEN  = new Date("2026-12-10T12:00:00+06:00");  // TODO: дата начала
-const VOTE_CLOSE = new Date("2026-12-20T23:59:00+06:00");  // TODO: дата окончания
+// Настоящее окно приходит с сервера (/api/results → opensAt / closesAt / frozen).
+// Голосование останавливают вручную (POST /api/admin/freeze), поэтому закрытие на
+// сервере стоит с запасом, а таймер на сайте считает до COUNTDOWN_TO.
+const VOTE_OPEN    = new Date("2026-12-07T00:00:00+06:00");
+const VOTE_CLOSE   = new Date("2026-12-31T23:59:00+06:00");
+const COUNTDOWN_TO = new Date("2026-12-09T22:00:00+06:00");  // до чего тикает таймер, пока голосование открыто
 
 // ?demo в адресе — показать случайные голоса без сервера (для презентации макета).
 const DEMO = new URLSearchParams(location.search).has('demo');
@@ -28,10 +31,10 @@ const PARTICIPANTS = [
   { slug: "nurdoolot",    surname: "Деркембаев",  name: "Нурдөөлөт",   region: "issykkul" },
   { slug: "elnur",        surname: "Токтоноев",   name: "Элнур",       region: "chui" },
   { slug: "erzhan",       surname: "Нурбек уулу", name: "Эржан",       region: "bishkek" },
-].map(p => ({
+].map((p, i) => ({
   ...p,
   photo: `./assets/media/members/${p.slug}.webp`,
-  number: null,
+  number: i + 1,   // номер выступления; сервер может переопределить (perform_no)
 }));
 
 const REGIONS = {
@@ -249,7 +252,7 @@ function tickCountdown() {
   const now = Date.now();
   let target = null, state;
   if (now < opensAtMs()) { state = 'before'; target = opensAtMs(); }
-  else if (votingOpen() || (!live.ready && now <= closesAtMs())) { state = 'open'; target = closesAtMs(); }
+  else if (votingOpen() || (!live.ready && now <= closesAtMs())) { state = 'open'; target = COUNTDOWN_TO.getTime(); }
   else state = 'closed';
 
   const statusEl = document.getElementById('voteStatus');
@@ -324,7 +327,7 @@ function renderResults() {
     const pct = live.ready ? (votes / max) * 100 : 0;
     const share = live.ready && live.total ? Math.round((votes / total) * 1000) / 10 : 0;
     li.innerHTML = `
-      <span class="res__rank">${i + 1}</span>
+      <span class="res__num" title="№">${p.number}</span>
       <img class="res__photo" src="${p.photo}" alt="" loading="lazy">
       <div class="res__body">
         <div class="res__top">

@@ -39,8 +39,8 @@ CREATE TABLE app_setting (
 -- voting window + kill switch; API falls back to env if this row is absent
 INSERT INTO app_setting (key, value) VALUES
   ('voting_window', jsonb_build_object(
-     'opensAt',  '2026-12-10T12:00:00+06:00',
-     'closesAt', '2026-12-20T23:59:00+06:00',
+     'opensAt',  '2026-12-07T00:00:00+06:00',
+     'closesAt', '2026-12-31T23:59:00+06:00',
      'frozen',   false
   ));
 

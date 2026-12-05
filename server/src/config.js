@@ -24,8 +24,8 @@ export const config = {
     .split(',').map(s => s.trim()).filter(Boolean),
 
   fallbackWindow: {
-    opensAt: process.env.VOTE_OPENS_AT || '2026-12-10T12:00:00+06:00',
-    closesAt: process.env.VOTE_CLOSES_AT || '2026-12-20T23:59:00+06:00',
+    opensAt: process.env.VOTE_OPENS_AT || '2026-12-07T00:00:00+06:00',
+    closesAt: process.env.VOTE_CLOSES_AT || '2026-12-31T23:59:00+06:00',
     frozen: false,
   },
 };
