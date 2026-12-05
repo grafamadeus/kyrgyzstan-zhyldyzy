@@ -5,7 +5,7 @@
 
 // ── Настройки (заполнить перед запуском) ──
 const API_BASE         = "https://api.CHANGE-ME.kg";                       // TODO: домен API
-const GOOGLE_CLIENT_ID = "CHANGE_ME.apps.googleusercontent.com";           // TODO: OAuth Client ID
+const GOOGLE_CLIENT_ID = "700285529551-246s21rd8n1oodgovfq8ijdqe3fmpm62.apps.googleusercontent.com";
 const POLL_MS          = 4000;
 
 // Запасное окно голосования — используется, только пока API не ответил.
