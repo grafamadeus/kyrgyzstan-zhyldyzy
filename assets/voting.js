@@ -22,6 +22,9 @@ const DEMO = new URLSearchParams(location.search).has('demo');
 const STORAGE_KEY = 'kz_star_vote';
 
 // Финалисты в порядке макета. slug должен совпадать с server/data/participants.json.
+// Порядок выступлений по жеребьёвке (07.12.2026); на сервере то же самое задаётся `zhyldyzy number`.
+const RUNNING_ORDER = { bekbol: 2, azamat: 8, ilimbek: 7, aizat: 5, nurmukhammad: 3, nurdoolot: 4, elnur: 6, erzhan: 1 };
+
 const PARTICIPANTS = [
   { slug: "bekbol",       surname: "Бакыт уулу",  name: "Бекбол",      region: "batken" },
   { slug: "azamat",       surname: "Абдыкаимов",  name: "Азамат",      region: "osh" },
@@ -31,10 +34,10 @@ const PARTICIPANTS = [
   { slug: "nurdoolot",    surname: "Деркембаев",  name: "Нурдөөлөт",   region: "issykkul" },
   { slug: "elnur",        surname: "Токтоноев",   name: "Элнур",       region: "chui" },
   { slug: "erzhan",       surname: "Нурбек уулу", name: "Эржан",       region: "bishkek" },
-].map((p, i) => ({
+].map((p) => ({
   ...p,
   photo: `./assets/media/members/${p.slug}.webp`,
-  number: i + 1,   // номер выступления; сервер может переопределить (perform_no)
+  number: RUNNING_ORDER[p.slug],   // номер выступления (жеребьёвка); сервер может переопределить (perform_no)
 }));
 
 const REGIONS = {

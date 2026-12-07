@@ -63,6 +63,7 @@
     aizat: ["Кыялбекова","Айзат"], nurmukhammad: ["Мустапаев","Нурмухаммад"], nurdoolot: ["Деркембаев","Нурдөөлөт"],
     elnur: ["Токтоноев","Элнур"], erzhan: ["Нурбек уулу","Эржан"],
   };
+  const ORDER = { bekbol: 2, azamat: 8, ilimbek: 7, aizat: 5, nurmukhammad: 3, nurdoolot: 4, elnur: 6, erzhan: 1 }; // жеребьёвка
   const fmt = n => Number(n || 0).toLocaleString('ru-RU');
   const grid = document.getElementById('grid');
 
@@ -87,7 +88,7 @@
     rows.forEach((r, i) => {
       const el = cards[r.slug];
       el.classList.toggle('lead', any && i === 0);
-      el.querySelector('.rank').textContent = '№' + (r.number ?? (Object.keys(P).indexOf(r.slug) + 1));  // номер выступления, не место
+      el.querySelector('.rank').textContent = '№' + (r.number ?? ORDER[r.slug]);  // номер выступления, не место
       el.querySelector('.votes b').textContent = fmt(r.votes);
       el.querySelector('.bar i').style.setProperty('--pct', (r.votes / max * 100) + '%');
       grid.appendChild(el);
@@ -109,7 +110,7 @@
   }
 
   if (DEMO) {
-    const rows = Object.keys(P).map((slug, id) => ({ slug, id, number: id + 1, votes: 100 + Math.floor(Math.random() * 2000) }));
+    const rows = Object.keys(P).map((slug, id) => ({ slug, id, number: ORDER[slug], votes: 100 + Math.floor(Math.random() * 2000) }));
     render(rows);
     setInterval(() => { rows[Math.floor(Math.random() * rows.length)].votes += 40 + Math.floor(Math.random() * 120); render(rows); }, 2500);
   } else {
