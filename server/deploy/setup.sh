@@ -158,7 +158,7 @@ PY
   stop)   api POST /api/admin/freeze ;;      # остановить голосование
   start)  api POST /api/admin/unfreeze ;;    # снова открыть
   number) api POST "/api/admin/participant/$2/number" "{\"number\":$3}" ;;
-  export) curl -fsS -H "Authorization: Bearer $ADMIN_TOKEN" http://127.0.0.1:3000/api/admin/export ;;
+  export) F=/root/votes-$(date +%F-%H%M).csv; curl -fsS -H "Authorization: Bearer $ADMIN_TOKEN" http://127.0.0.1:3000/api/admin/export > "$F"; echo "saved $F ($(($(wc -l < "$F") - 1)) votes)" ;;
   deploy) sudo -u deploy /srv/zhyldyzy-vote/server/deploy/deploy.sh main ;;
   *) echo "usage: zhyldyzy status|stop|start|number <id> <n>|export|deploy"; exit 1 ;;
 esac

@@ -102,19 +102,20 @@ export default async function adminRoutes(fastify) {
     return { ok: true, deleted: before };
   });
 
-  // Raw votes as CSV (audit / recount).
+  // Raw votes as CSV (audit / recount). Times in Bishkek (UTC+6).
   fastify.get('/api/admin/export', async (_req, reply) => {
     const { rows } = await q(
-      `SELECT v.id, v.created_at, p.slug, p.name, v.auth_method, v.ip_hash, v.geo_country
+      `SELECT v.id,
+              to_char(v.created_at AT TIME ZONE 'Asia/Bishkek', 'YYYY-MM-DD HH24:MI:SS') AS time_bishkek,
+              p.perform_no, p.slug, p.name, v.email, v.voter_hash, v.ip_hash, v.ua
          FROM vote v JOIN participant p ON p.id = v.participant_id
         ORDER BY v.id`
     );
-    const head = 'id,created_at,slug,name,auth_method,ip_hash,geo_country\n';
-    const body = rows.map(r =>
-      [r.id, r.created_at.toISOString(), r.slug, JSON.stringify(r.name), r.auth_method, r.ip_hash || '', r.geo_country || ''].join(',')
-    ).join('\n');
+    const cols = ['id', 'time_bishkek', 'perform_no', 'slug', 'name', 'email', 'voter_hash', 'ip_hash', 'ua'];
+    const cell = (v) => (v == null ? '' : /[",\n]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : String(v));
+    const body = rows.map(r => cols.map(c => cell(r[c])).join(',')).join('\n');
     reply.header('Content-Type', 'text/csv; charset=utf-8');
     reply.header('Content-Disposition', 'attachment; filename="votes.csv"');
-    return head + body + '\n';
+    return '\ufeff' + cols.join(',') + '\n' + body + '\n';
   });
 }

@@ -61,11 +61,11 @@ export default async function publicRoutes(fastify) {
     const ua = (req.headers['user-agent'] || '').slice(0, 400);
 
     const ins = await q(
-      `INSERT INTO vote (participant_id, voter_hash, auth_method, ip_hash, ua)
-       VALUES ($1, $2, 'google', $3, $4)
+      `INSERT INTO vote (participant_id, voter_hash, auth_method, ip_hash, ua, email)
+       VALUES ($1, $2, 'google', $3, $4, $5)
        ON CONFLICT (voter_hash) DO NOTHING
        RETURNING participant_id`,
-      [target.id, vh, ih, ua]
+      [target.id, vh, ih, ua, (googleUser.email || '').toLowerCase().slice(0, 254) || null]
     );
 
     if (ins.rowCount === 0) {
