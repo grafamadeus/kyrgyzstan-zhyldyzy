@@ -4,7 +4,7 @@
 // ════════════════════════════════════════════════════════════════════
 
 // ── Настройки (заполнить перед запуском) ──
-const API_BASE         = "https://api.CHANGE-ME.kg";                       // TODO: домен API
+const API_BASE         = "https://api.2-29-104-96.sslip.io";
 const GOOGLE_CLIENT_ID = "700285529551-246s21rd8n1oodgovfq8ijdqe3fmpm62.apps.googleusercontent.com";
 const POLL_MS          = 4000;
 
