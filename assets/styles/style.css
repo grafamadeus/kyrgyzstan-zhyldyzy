@@ -189,10 +189,11 @@ button { font: inherit; cursor: pointer; }
   margin: 46px auto 0;
   max-width: 980px;
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 46px 30px;
 }
-.card { grid-column: span 2; display: flex; flex-direction: column; align-items: center; }
+.card { grid-column: span 2; min-width: 0; display: flex; flex-direction: column; align-items: center; }
+.card__btn { max-width: 100%; white-space: normal; text-align: center; line-height: 1.2; }
 /* последний ряд из двух — по центру, как на постере */
 .card:nth-child(3n+1):nth-last-child(2) { grid-column: 2 / span 2; }
 
@@ -344,7 +345,7 @@ button { font: inherit; cursor: pointer; }
 @media (max-width: 900px) {
   .header__nav { display: none; }
   .header__lang { margin-left: auto; }
-  .finalists__grid { grid-template-columns: repeat(2, 1fr); gap: 40px 18px; }
+  .finalists__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 18px; }
   .card, .card:nth-child(3n+1):nth-last-child(2) { grid-column: auto; }
   .how__steps { grid-template-columns: 1fr; }
   .section { padding: 70px 0; }
@@ -356,7 +357,7 @@ button { font: inherit; cursor: pointer; }
   .finalists__grid { gap: 34px 12px; }
   .card__name span { font-size: 13px; }
   .card__name strong { font-size: 15px; }
-  .card__region { font-size: 9px; padding: 4px 8px; min-width: 76%; }
+  .card__region { font-size: 9px; padding: 4px 8px; min-width: 76%; max-width: 96%; white-space: normal; }
   .card__meta { margin-top: 24px; gap: 8px; }
   .card__votes { font-size: 12px; }
   .card__votes b { font-size: 16px; }
