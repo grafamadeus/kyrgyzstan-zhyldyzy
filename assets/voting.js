@@ -19,6 +19,9 @@ const COUNTDOWN_TO = new Date("2026-12-09T22:00:00+06:00");  // до чего т
 // ?demo в адресе — показать случайные голоса без сервера (для презентации макета).
 const DEMO = new URLSearchParams(location.search).has('demo');
 
+// Итог после выключения сервера (assets/final-results.js): цифры зашиты, запросов к API нет.
+const FINAL = window.FINAL_RESULTS || null;
+
 const STORAGE_KEY = 'kz_star_vote';
 
 // Финалисты в порядке макета. slug должен совпадать с server/data/participants.json.
@@ -189,8 +192,15 @@ window.setLang = (lang) => {
 // ════════════════════════════════════
 // API
 // ════════════════════════════════════
+function applyFinal() {
+  live.ready = true;
+  live.open = false;
+  live.counts = { ...FINAL };
+  live.total = Object.values(FINAL).reduce((a, b) => a + (b || 0), 0);
+}
+
 async function fetchResults() {
-  if (DEMO) return;
+  if (DEMO || FINAL) return;
   if (document.hidden && live.ready) return;
   try {
     const res = await fetch(`${API_BASE}/api/results`, { cache: 'no-store' });
@@ -494,10 +504,10 @@ window.openVoteModal = (slug) => {
 // ── Старт ──
 function boot() {
   setLang(currentLang);
-  if (DEMO) startDemo(); else fetchResults();
-  setInterval(fetchResults, POLL_MS);
+  if (DEMO) startDemo(); else if (FINAL) applyFinal(); else fetchResults();
+  if (!FINAL) setInterval(fetchResults, POLL_MS);
   setInterval(tickCountdown, 1000);
-  if (!DEMO) initGsi();
+  if (!DEMO && !FINAL) initGsi();
   updateCounts();
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

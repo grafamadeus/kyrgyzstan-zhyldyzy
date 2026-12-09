@@ -54,6 +54,7 @@
   <div class="tv-total">Көрүүчүлөрдүн добушу · жалпы <b id="total">—</b></div>
   <div class="tv-grid" id="grid"></div>
 
+  <script src="./assets/final-results.js?v=1"></script>
   <script>
   const API = "https://api.2-29-104-96.sslip.io"; // тот же адрес, что в assets/voting.js
   const DEMO = new URLSearchParams(location.search).has('demo');
@@ -102,6 +103,10 @@
   }
 
   async function tick() {
+    if (window.FINAL_RESULTS) {   // сервер выключен — итог зашит в assets/final-results.js
+      const F = window.FINAL_RESULTS;
+      return void render(Object.keys(P).map((slug, id) => ({ slug, id, number: ORDER[slug], votes: F[slug] || 0 })));
+    }
     try {
       const r = await fetch(API + '/api/results', { cache: 'no-store' });
       const d = await r.json();
