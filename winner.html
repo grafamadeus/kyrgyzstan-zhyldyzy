@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Жеңүүчү — Кыргызстан жылдызы</title>
+  <link rel="icon" href="./assets/media/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="./assets/styles/style.css?v=5">
+  <style>
+    /* Экран победителя для эфира. Параметры: ?slug=aizat — показать конкретного участника,
+       ?novotes — без числа голосов, ?demo — без сервера. */
+    html, body { height: 100%; overflow: hidden; }
+    body { display: flex; flex-direction: column; align-items: center; }
+    .w-head { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; padding-top: 3vh; }
+    .w-head .logo { height: 11vh; width: auto; filter: drop-shadow(0 6px 24px rgba(242,199,92,.3)); }
+    .w-title { margin-top: 1.6vh; font-weight: 800; font-size: 4.6vh; letter-spacing: .18em; text-transform: uppercase;
+      background: linear-gradient(180deg, var(--gold-1), var(--gold-3)); -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(0 0 2.4vh rgba(242,199,92,.45)); }
+    .w-card { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; align-items: center; padding: 2.5vh 0 4vh;
+      opacity: 0; transform: scale(.94); transition: opacity 1s, transform 1.2s cubic-bezier(.2,.7,.2,1); }
+    .w-card.on { opacity: 1; transform: none; }
+    .w-frame { position: relative; flex: 1; min-height: 0; aspect-ratio: 3 / 4; border-radius: 2.6vh; overflow: hidden;
+      background: url('./assets/media/card-bg.webp') center / cover;
+      box-shadow: 0 0 0 .55vh var(--gold-2), 0 0 8vh rgba(242,199,92,.55), 0 2vh 6vh rgba(0,0,0,.5); }
+    .w-frame img { position: absolute; left: 0; top: 0; width: 100%; height: 160%; object-fit: cover; object-position: 50% 0%;
+      transform: translateY(calc(-11% * 100 / 160)) scale(.855); transform-origin: 50% 62.5%; }
+    .w-rank { position: absolute; top: 1.8vh; left: 1.8vh; z-index: 2; min-width: 6vh; height: 6vh; padding: 0 1.6vh; border-radius: 3vh;
+      display: grid; place-items: center; font-weight: 800; font-size: 3vh;
+      background: linear-gradient(180deg, var(--gold-1), var(--gold-3)); color: #2a1a00; }
+    .w-nm { position: absolute; left: 0; right: 0; bottom: 2.4vh; text-align: center; line-height: 1.1;
+      text-shadow: 0 0 1.8vh rgba(13,139,143,.95), 0 .4vh 2.6vh rgba(0,40,60,.9); }
+    .w-nm span { display: block; font-weight: 800; font-size: 3vh; }
+    .w-nm strong { display: block; font-weight: 800; font-size: 4.4vh; text-transform: uppercase; }
+    .w-nm em { display: inline-block; margin-top: 1.2vh; padding: .7vh 2vh; border-radius: 3vh; font-style: normal; font-weight: 700;
+      font-size: 1.8vh; background: rgba(5,6,58,.65); text-shadow: none; }
+    .w-votes { margin-top: 2vh; display: flex; align-items: baseline; gap: 1vh; }
+    .w-votes b { font-size: 5vh; font-weight: 800; color: var(--gold-2); font-variant-numeric: tabular-nums; }
+    .w-votes small { font-size: 2.2vh; color: var(--muted); font-weight: 600; }
+    .novotes .w-votes { display: none; }
+  </style>
+</head>
+<body>
+  <div class="scene" aria-hidden="true">
+    <div class="scene__base"></div><div class="scene__glow"></div><div class="scene__lines"></div><div class="scene__waves"></div><div class="scene__stars"></div>
+  </div>
+  <div class="w-head">
+    <img class="logo" src="./assets/media/logo.webp" alt="Кыргызстан жылдызы">
+    <div class="w-title">Жеңүүчү</div>
+  </div>
+  <div class="w-card" id="card">
+    <div class="w-frame">
+      <span class="w-rank" id="rank"></span>
+      <img id="photo" src="" alt="">
+      <div class="w-nm"><span id="surname"></span><strong id="name"></strong><br><em id="region"></em></div>
+    </div>
+    <div class="w-votes"><b id="votes">—</b><small>добуш</small></div>
+  </div>
+
+  <script>
+  const API = "https://api.2-29-104-96.sslip.io"; // тот же адрес, что в assets/voting.js
+  const qs = new URLSearchParams(location.search);
+  const DEMO = qs.has('demo'), FORCE = qs.get('slug');
+  if (qs.has('novotes')) document.body.classList.add('novotes');
+  // slug → [фамилия, имя, регион]; совпадает с server/data/participants.json
+  const P = {
+    bekbol: ["Бакыт уулу","Бекбол","Баткен облусу"], azamat: ["Абдыкаимов","Азамат","Ош облусу"],
+    ilimbek: ["Бакиров","Илимбек","Жалал-Абад облусу"], aizat: ["Кыялбекова","Айзат","Талас облусу"],
+    nurmukhammad: ["Мустапаев","Нурмухаммад","Нарын облусу"], nurdoolot: ["Деркембаев","Нурдөөлөт","Ысык-Көл облусу"],
+    elnur: ["Токтоноев","Элнур","Чүй облусу"], erzhan: ["Нурбек уулу","Эржан","Бишкек шаары"],
+  };
+  const ORDER = { bekbol: 2, azamat: 8, ilimbek: 7, aizat: 5, nurmukhammad: 3, nurdoolot: 4, elnur: 6, erzhan: 1 }; // жеребьёвка
+  const fmt = n => Number(n || 0).toLocaleString('ru-RU');
+  const $ = id => document.getElementById(id);
+  let shown = null;
+
+  function show(row) {
+    if (!row || !P[row.slug]) return;
+    const [sur, nm, reg] = P[row.slug];
+    if (shown !== row.slug) {
+      shown = row.slug;
+      $('photo').src = `./assets/media/members/${row.slug}.webp`;
+      $('surname').textContent = sur; $('name').textContent = nm; $('region').textContent = reg;
+      $('rank').textContent = '№' + (row.number ?? ORDER[row.slug]);
+      $('card').classList.add('on');
+    }
+    $('votes').textContent = fmt(row.votes);
+  }
+
+  function pick(rows) {
+    rows = rows.filter(r => P[r.slug]);
+    if (FORCE) return rows.find(r => r.slug === FORCE) || { slug: FORCE, votes: 0 };
+    return rows.sort((a, b) => (b.votes - a.votes) || (a.id - b.id))[0];
+  }
+
+  async function tick() {
+    try {
+      const d = await (await fetch(API + '/api/results', { cache: 'no-store' })).json();
+      show(pick(d.participants || []));
+    } catch (e) { /* оставляем последнее состояние */ }
+  }
+
+  if (DEMO) {
+    show(pick(Object.keys(P).map((slug, id) => ({ slug, id, number: ORDER[slug], votes: 1000 + Math.floor(Math.random() * 5000) }))));
+  } else {
+    tick();
+    setInterval(tick, 5000);
+  }
+  </script>
+</body>
+</html>
