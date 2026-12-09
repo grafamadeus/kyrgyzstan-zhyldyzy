@@ -143,7 +143,8 @@ cat > /usr/local/bin/zhyldyzy <<'EOF'
 # zhyldyzy status | stop | start | number <id> <n> | export | deploy
 set -euo pipefail
 . /etc/zhyldyzy-vote/env
-api() { curl -fsS -X "$1" -H "Authorization: Bearer $ADMIN_TOKEN" -H 'Content-Type: application/json' "http://127.0.0.1:3000$2" ${3:+-d "$3"}; echo; }
+# body always sent ('{}' by default): Fastify rejects an empty JSON body with 400
+api() { local body='{}'; [ -n "${3:-}" ] && body=$3; curl -fsS -X "$1" -H "Authorization: Bearer $ADMIN_TOKEN" -H 'Content-Type: application/json' "http://127.0.0.1:3000$2" -d "$body"; echo; }
 case "${1:-status}" in
   status)
     curl -fsS http://127.0.0.1:3000/api/state; echo
